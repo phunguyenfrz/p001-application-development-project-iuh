@@ -1,0 +1,46 @@
+================================================================================
+         HƯỚNG DẪN CÀI ĐẶT & CHẠY ỨNG DỤNG HAPPY TAILS PETSHOP (v1.0.0)
+             Môn học: Phát triển Ứng dụng - Đại học Công nghiệp TP.HCM
+================================================================================
+
+1. ĐẢM BẢO NỀN TẢNG & THƯ VIỆN
+--------------------------------------------------------------------------------
+- Trình cài đặt "HappyTails_Setup_v1.0.0.exe" đã được đóng gói kèm sẵn nền tảng
+  Java Runtime (JRE 17 rút gọn) trong thư mục "runtime\" và đầy đủ thư viện
+  (JavaFX 21, MSSQL JDBC, HikariCP, OpenPDF) trong thư mục "app\".
+- Máy tính cài đặt (Windows 10/11 64-bit) KHÔNG CẦN cài đặt sẵn JDK hay JavaFX.
+- Yêu cầu duy nhất: Microsoft SQL Server đã bật giao thức TCP/IP (mặc định cổng 1433).
+
+2. BƯỚC 1: KHỞI TẠO CƠ SỞ DỮ LIỆU (CHỈ CẦN CHẠY TRÊN MÁY MỚI CHƯA CÓ CSDL)
+--------------------------------------------------------------------------------
+- Cách 1 (Tự động): Mở thư mục "database\" -> Nhấp đúp chạy "CaiDat_CSDL.bat"
+  -> Nhấn phím Enter để tự động kết nối localhost,1433 và nạp CSDL.
+- Cách 2 (Qua SSMS): Mở SQL Server Management Studio (SSMS) -> Mở tệp
+  "database\QLCH_HappyTails_Database_Full.sql" -> Nhấn F5 (Execute).
+  Script sẽ tự động tạo Database "QLCH_HappyTails", dữ liệu mẫu và tài khoản kết nối
+  mặc định: petshop / Petshop@123.
+
+3. BƯỚC 2: CÀI ĐẶT & MỞ ỨNG DỤNG HAPPY TAILS
+--------------------------------------------------------------------------------
+- Nhấp đúp chuột vào tệp "HappyTails_Setup_v1.0.0.exe" -> Bấm nút "Cài đặt ngay".
+- Trình cài đặt sẽ tự động giải nén ứng dụng, tạo biểu tượng "Happy Tails PetShop"
+  ngoài màn hình Desktop + Start Menu và mở ứng dụng ngay lập tức.
+
+4. CẤU HÌNH CHUỖI KẾT NỐI CSDL (NẾU ĐỔI MÁY CHỦ / TÀI KHOẢN SQL KHÁC)
+--------------------------------------------------------------------------------
+- Trong thư mục đã cài đặt ứng dụng, mở tệp "config\db.properties" bằng Notepad:
+    db.host=localhost
+    db.port=1433
+    db.name=QLCH_HappyTails
+    db.user=petshop
+    db.password=Petshop@123
+- Nếu máy dùng tài khoản "sa" hoặc địa chỉ IP/cổng khác, chỉ cần sửa lại thông số
+  trên, lưu tệp và mở lại HappyTails.exe (không cần biên dịch lại chương trình).
+
+5. DANH SÁCH TÀI KHOẢN ĐĂNG NHẬP DEMO
+--------------------------------------------------------------------------------
+  + Admin (Toàn quyền) : Mã NV: 260000  |  Mật khẩu: admin123
+  + Quản lý            : Mã NV: 260001  |  Mật khẩu: 123456
+  + Nhân viên Bán hàng : Mã NV: 260002  |  Mật khẩu: 123456
+  + Nhân viên Chăm sóc : Mã NV: 260003  |  Mật khẩu: 123456
+================================================================================

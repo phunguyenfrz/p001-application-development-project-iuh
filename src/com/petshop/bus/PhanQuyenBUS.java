@@ -18,7 +18,7 @@ import java.util.*;
  */
 public final class PhanQuyenBUS {
 
-    private static final Path PATH_FILE = Paths.get("data", "phan_quyen.properties");
+    private static final Path PATH_FILE = DatabaseManager.layThuMucUngDung().resolve("data").resolve("phan_quyen.properties");
     private static final Map<String, Set<String>> BO_NHO_TAM = new HashMap<>();
     private static final Set<String> KHONG_CO_QUYEN_RIENG = new HashSet<>();
     private static boolean daKhoiTaoBang = false;
